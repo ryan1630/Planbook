@@ -1,0 +1,11 @@
+*.sqlite*
+*.db
+*.xlsx
+*.zip
+*.hash
+.env*
+password
+*.pem
+__pycache__/
+.venv/
+.stage/

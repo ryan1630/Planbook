@@ -1,0 +1,797 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>大家计划书 · 保险工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f4;color:#173747;font:14px/1.6 system-ui,sans-serif}header,main{max-width:1380px;margin:auto;padding:20px 3%}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font-size:21px;font-weight:700}small,p,summary{font-size:13px;color:#607681;font-weight:400}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;padding-top:0}section,details{background:white;border:1px solid #dce5e8;border-radius:18px;padding:18px;margin-bottom:14px}h3{margin:0 0 12px;font-size:16px}b{color:#138475}button,input,select,.button{font:inherit;border:1px solid #dbe5e6;background:white;color:inherit;border-radius:9px;padding:9px;max-width:100%;min-width:0}select,input:not([type=checkbox]){width:100%;margin:4px 0 9px}button,.button,summary{cursor:pointer}button:hover,.button:hover{border-color:#169384}.primary,.button{background:#086e63;color:white;border:0;padding:10px 16px}button:disabled{opacity:.45}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}label{font-size:13px}input{accent-color:#087769}#cols label{padding:5px 0}#poster{display:block;width:100%;border-radius:10px}#empty{text-align:center;background:linear-gradient(135deg,#103449,#12585a);color:white;border-radius:14px;padding:70px 14px}#empty p{color:#d3e4e6}#empty i{font-style:normal;color:#e8c48b;letter-spacing:4px}.bar{margin-bottom:14px}#msg{word-break:break-all;color:#976233}#history button{width:100%;margin-top:6px;text-align:left}#scroll{overflow:auto}#image{display:block;width:100%}dialog{width:96%;max-width:1000px;border:0;border-radius:14px}dialog::backdrop{background:#092739bb}summary{font-weight:600}p{margin:9px 0}button{touch-action:manipulation}
+@media(max-width:800px){main{display:block}header{font-size:18px}section{padding:14px}.grid{gap:0 14px}}
+
+#catalog{margin:12px 0;padding:12px;background:#f3f8f7;border-radius:12px}
+#catalog .line{font-size:13px;padding:6px 0;border-bottom:1px solid #dae8e5}
+#catalog small{display:block;margin-top:8px}
+#returns{background:#eff8f6;border-radius:12px;padding:12px;margin:10px 0}
+#returns p{font-size:13px}#returns button{background:#086e63;color:white}
+#cols strong{grid-column:1/-1;color:#086e63;font-size:13px;margin-top:9px}
+[hidden]{display:none!important}#login{max-width:400px;margin:8vh auto;padding:28px;background:white;border-radius:20px}#error{color:#a54d20}#search{margin-bottom:8px}#cloud small{display:block;overflow-wrap:anywhere}
+</style>
+<style>
+nav{display:flex;gap:9px;align-items:center;font-size:14px}nav a,#empty a{color:#087568;text-decoration:none}#empty a{color:white}
+#pop{padding:0;max-height:94dvh;overflow:auto}#pop .bar{position:sticky;top:0;background:white;padding:10px;margin:0}
+#image{touch-action:auto;-webkit-touch-callout:default;user-select:auto;pointer-events:auto}#tip{padding:0 14px 10px;margin:0}
+#mobile,#enlarge{display:none}#scroll{max-width:100%}#change{max-width:410px}#change p{color:#a44223}
+.admin main{grid-template-columns:minmax(280px,540px) minmax(0,1fr)}.admin #form,.admin #genericCard,.admin article,.admin #past{display:none!important}
+.admin #manager{display:block}#manager{display:none}#manager p{padding:12px 0;border-bottom:1px solid #edf2f3;overflow-wrap:anywhere}
+@media(max-width:800px){
+body{padding-bottom:calc(85px + env(safe-area-inset-bottom))}header{padding:14px 12px;font-size:17px}main{padding:0 10px}
+#login{margin:6vh 12px}section,details{border-radius:14px;padding:13px;margin-bottom:10px}
+input,select{font-size:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}label,article,aside{min-width:0}
+button,.button{min-height:42px}#quick{flex-wrap:nowrap;gap:4px}#quick button{flex:1;font-size:13px}
+#returns p{line-height:1.9}#cols label{font-size:12px}#desc{word-break:break-all}
+#mobile{position:fixed;bottom:0;left:0;right:0;z-index:4;display:flex;gap:7px;background:white;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 18px #12334216}
+#mobile button{flex:1;padding:8px 2px}.admin #mobile,#enlarge{display:none}
+#pop{width:100%;max-width:100%;max-height:96vh}#pop .bar{gap:4px}#pop a{font-size:13px}
+#enlarge{display:block}#preview{scroll-margin-top:8px}#zoom,#png,#save{display:none}#picker{padding:10px}
+}
+</style>
+<header><span>◩　大家计划书　<small>V3.6</small></span><nav><a id=nav href="/planbook/admin/">产品管理 ↗</a></nav></header>
+<p id=loading style="text-align:center">正在载入产品库…</p><form hidden id=login><h2 id=heading>工作台登录</h2><p>大家计划书 · 私人产品库</p><input id=password required type=password autocomplete=current-password placeholder="管理密码"><button class=primary>登录管理后台</button> <button type=button id=recover>忘记密码？重置管理密码</button><p id=error></p></form>
+<main hidden id=app><aside><section id=cloud><div class=line><h3>云端产品库</h3><button id=sync>刷新产品库</button><button id=logout>退出登录</button></div>
+<div class=front36><div class=grid><select id=horizon><option value="">全部期限</option><option value=1>长期险</option><option value=2>中短期</option></select><select id=payment><option value="">全部交费方式</option><option value=2>期交</option><option value=1>趸交</option></select></div>
+<select id=family><option value="">全部产品类别</option><option value=1>增额寿 / 终身寿</option><option value=2>固收年金</option><option value=3>万能险</option><option value=4>固收加分红年金</option><option value=5>纯分红类 · 分红寿险</option><option value=6>固收两全</option></select>
+<small>待适配 · 久盛（尊盈版）、鸿益、鼎鑫99、祥泰99、鸿赢99</small></div><div id=old36><select id=filtercompany></select><div class=grid><select id=filtergroup></select><select id=filtertyp></select></div>
+</div><input id=search placeholder="搜索产品、文件名、渠道、版本"><select id=books aria-label="演算表"></select><button class="primary front36" id=open36>对比 · 添加产品</button><small id=desc></small><div class=line><small><span id=storage>原件已存云端</span></small><button id=del>删除此版本</button></div></section>
+<section id=uploadBox><p>大家人寿 · 仅支持清单内的专用计算器</p><button id=pwOpen>修改管理密码</button><hr><div class=line><h3>上传演算表　<b id=count>0 份</b></h3><label class=button>＋ 导入 Excel<input hidden id=file multiple type=file accept=".xlsx"></label></div>
+<small>仅上传获准存储的脱敏计算器，每份上限 20 MB。重复上传将新增版本。</small>
+<div class=grid><label>渠道<input id=channel maxlength=30 value="银保"></label><label>版本<input maxlength=30 id=version placeholder="默认上传日期"></label></div>
+<details id=catalog><summary>已适配产品清单 · 13 款</summary><div class=line><span>佑享一生 · 养老年金</span><b id=statv></b></div><div class=line><span>恒兴 · 两全</span><b id=state34></b></div><div class=line><span>欣享年年 · 养老年金</span><b id=statx></b></div><div class=line><span>久安99 · 终身寿险</span><b id=statz></b></div>
+<div class=line><span>鸿裕相伴 · 分红养老 L12361</span><b id=statp></b></div><div class=line><span>悦享年丰 · 年金 L12364</span><b id=staty></b></div><div class=line><span>传家金福 · 终身寿险</span><b id=statj></b></div><div class=line><span>佑享长乐 · 养老年金</span><b id=statl></b></div><div class=line><span>鸿享一生 · 分红年金<br>3.5% 渠道版</span><b id=statd></b></div>
+<div class=line><span>鸿福优选 · 分红终身寿险<br>渠道版 · 未减保</span><b id=stath></b></div><div class=line><span>鸿享长盈 · 分红年金<br>L12360 渠道版</span><b id=statc></b></div>
+<div class=line><span>悠享泰 · 万能两全<br>三种实缴方案版</span><b id=statu></b></div>
+<div class=line><span>悦享年年 · 固收年金<br>渠道版</span><b id=statf></b></div>
+<small>以上版本可调整投保条件。清单外产品需先完成专用适配。</small></details>
+<p id=msg role=status></p></section>
+<section id=form><b id=tag></b><h3><b>01</b>　投保条件</h3>
+<div class=grid><label>性别<select id=sex><option value=1>男</option><option value=2>女</option></select></label><label>投保年龄<select id=age></select></label>
+<label>交费期间<select id=term><option value=1>趸交</option><option value=3 selected>3 年</option><option value=5>5 年</option><option value=10>10 年</option></select></label><label>保险期间<select hidden id=span34></select><input id=period readonly value="终身"></label></div>
+<label><span id=inputName>每期保费（元）</span><input type=number min=1 step=1 id=prem value=100000></label><div class=line id=quick></div>
+<small id=actualPremium36></small><div id=uni36><label>假设结算利率（1% 至 2.5%）<input id=settle36 type=number min=1 max=2.5 step=.01 required></label></div>
+<div id=fixed36 class=grid><label>领取演示<select id=ann36><option value=0>现金领取</option><option value=1>年金累积生息</option></select></label><label>假设生息率（%）<input id=interest36 type=number min=0 max=10 step=.01 required></label></div>
+<div id=planBox36><label>领取计划<select id=plan36><option value=0>未减保</option><option value=1>添加减额领取计划</option></select></label><input id=planText36 maxlength=32 placeholder="计划说明，如 60 岁开始领取"><small>在下方手填计划金额，仅作备注，不重算减保后的利益。</small></div><div id=other hidden><h3><b>说明</b>　演示口径</h3><label id=actualBox>实际交费期数<select id=actual><option value=3>实缴 3 期</option><option value=2>实缴 2 期</option><option value=1>实缴 1 期</option></select></label><p id=note></p></div><div id=divOpts><button hidden id=sample style="width:100%">套用截图 · 40 岁女士 · 10 万 × 3 年 · 双累积 2%</button><hr style="border:0;border-top:1px solid #eee;margin:20px 0"><h3><b>02</b>　领取与红利</h3>
+<select id=mode aria-label="领取方式"><option value=0>年金与红利均现金领取</option><option value=1 selected>年金现金领取 · 红利累积</option><option value=2>年金累积 · 红利现金领取</option><option value=3>年金与红利均累积</option></select>
+<div class=grid><label id=annLabel>年金生息（%）<input type=number id=ar value=2 min=0 max=10 step=.01></label><label>红利生息（%）<input type=number id=dr value=1.75 min=0 max=10 step=.01></label></div>
+<label>年度红利情景<select id=ratio><option value=1>原表红利演示 × 100%</option><option value=.8>原表红利演示 × 80%</option><option value=.5>原表红利演示 × 50%</option><option value=0>零红利</option></select></label>
+<div class=line><button id=standard>原表领取设置</button><button id=both>双累积 2%</button></div>
+<p>原表演示参数 3.5%，并非客户收益率。自定义生息率只用于情景测算。</p></div><button id=join36 class=primary disabled>加入对比并查看</button></section>
+<details id=past><summary>此表的历史方案 · 最近 10 条</summary><div id=history></div></details>
+</aside><section id=manager><h3>产品版本清单</h3><small>导入专用表自动发布。旧通用记录可重新识别后单独发布。下架保留原表。点选记录后可在产品库删除对应版本。删除会一并移除原表及历史方案。</small><div id=versions></div></section><article>
+<section><div class=line><h3><b>03</b>　图片样式</h3><button id=save>保存方案</button></div>
+<div class=grid><label>配色<select id=theme><option>经典浅蓝</option><option>松石青绿</option><option>丹霞暖橙</option></select></label><label>展示年度<select id=density><option>前 10 年及每 5 年</option><option>全部年度</option><option>前 25 年及每 5 年</option><option>关键年度</option></select></label></div>
+<div id=returns hidden><div class=line><strong>年度收益对照</strong><button id=showRates>显示四项收益</button></div>
+<p id=rateHint></p><p id=rateRead></p><small id=note34></small></div>
+<input type=hidden id=cover36><div id=art36></div>
+<details><summary>标题、行列高亮与水印</summary><div class=grid><input id=heading36 maxlength=28 placeholder="自定义副标题"><input id=stamp36 maxlength=12 placeholder="水印"><input id=contact36 maxlength=30 placeholder="名片 / 联系方式"><input id=rows36 maxlength=100 placeholder="高亮年度，如 5,10,20"><select id=focus36 aria-label="高亮列"></select></div></details>
+<details id=customBox36><summary>手填选项 · 按保单年度录入</summary><small>格式为 年度=金额，空格分隔。仅展示，不计入收益，未填写留空。</small><div id=manual36></div></details>
+<label id=markBox><input id=marks type=checkbox checked disabled> 显示备注 · 自动标注关键年度</label><details style="margin:0;padding:10px"><summary id=summary>选择表格列</summary><div class=grid id=cols></div><small>年度、年初年龄、年末年龄、当期保费、累计保费和备注固定。点击下方列名向前移动一位。增长额为相邻年度差，增长率除以累计保费，年增长率除以上年值，倍数为当年利益除以累计保费。年领取比例按当年给付除以累计保费。<div id=order36></div></small></details>
+</section>
+<section id=preview><div class="line bar"><strong>计划书预览</strong><button id=enlarge>切换宽度</button><button id=zoom>放大查看</button><button class=primary id=png>生成高清 PNG</button></div>
+<div id=empty><i>ANNUITY　/　01</i><h2>计划书工作台</h2><p id=hint>导入公司 3.5% 版 .xlsx 演算表后开始制作</p><a href="/planbook/admin/">前往产品管理</a></div>
+<div id=scroll><canvas id=poster></canvas></div>
+<p>按模板自动识别。金额取整，具体以合同及公司正式演示为准。</p>
+<details id=divHelp><summary>计算口径及使用说明</summary><p>年金从第 6 年起，身故给付取累计保费与现价加当年年金的较大值。累积余额为上年余额计息后加本年金额，逐年取分。现金领取部分不进入余额。</p><p>年化复利 IRR 按年初交费、年末领取、指定年末退保计算。保证列假设年金现金领取，红利为零。预期列按所选领取方式，将留存余额在退保时一次计入。收益率按两位小数显示，仅列正值。展示金额四舍五入至元，不代表实际承保条件。</p></details></section><label><input id=online type=checkbox checked> 微信长按模式</label><p>生成图片时将上传到服务器内存。持链接者无需登录即可查看，最多保留 10 分钟。敏感方案请取消勾选，仅本机生成。</p>
+</article><div id=mobile><button id=msave>保存方案</button><button id=mview>查看预览</button><button class=primary id=mexport>生成图片</button></div></main>
+<dialog id=change><form id=pwform><h3 id=pwTitle>修改管理密码</h3>
+<label><span id=oldLabel>原密码</span><input id=oldpw type=password required autocomplete=current-password></label>
+<label>新密码（12 至 128 个字符）<input id=nextpw type=password minlength=12 maxlength=128 required autocomplete=new-password></label>
+<label>再次输入<input id=confirmPw type=password required autocomplete=new-password></label><p id=pwe></p>
+<div class=line><button type=button id=pwClose>取消</button><button class=primary>修改并退出全部设备</button></div></form></dialog>
+<dialog id=pop><div class="line bar"><button id=closeBtn>关闭</button><a id=original target=_blank rel=noopener class=button>打开原图</a><a id=download class=button download="大家计划书.png">下载 PNG</a></div><p id=tip></p><img id=image alt="计划书图片"></dialog>
+<style>
+#compare36{width:min(900px,96vw);max-height:90dvh;padding:20px;border:0;border-radius:20px;color:#143747}#compare36::backdrop{background:#10293670}
+#compare36 table{min-width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}#compare36 td,#compare36 th{padding:8px;min-width:115px;border-bottom:1px solid #dae6eb}#compare36 tr:nth-child(odd){background:#edf6fa}#compare36 tr>*:first-child{position:sticky;left:0;background:#e4efef;min-width:54px}
+#art36{display:flex;gap:6px;margin:10px 0}#art36 button{flex:1;padding:10px 0;color:#153245;border:2px solid transparent}#art36 [aria-pressed=true]{border-color:#107466}
+#order36{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}#order36 button{font-size:12px;padding:5px;min-height:32px}
+#cols strong{grid-column:1/-1}#cols label{overflow-wrap:anywhere}#manual36 input{margin-bottom:6px}
+.admin .front36{display:none!important}#compare36 small{display:block;margin:7px 0}#compare36 button{white-space:nowrap}#compare36 select{min-width:0}#compare36 .line{flex-wrap:wrap}
+</style>
+<dialog id=compare36><div class=line><h3>方案对比</h3><button id=close36>返回工作台</button></div>
+<small>先添加产品，调整投保条件后点「加入对比」。可对比同一产品的不同方案，最多 4 份，仅本页保留。</small>
+<div class=line><select id=choose36 style="flex:1" aria-label="添加产品"></select><button class=primary id=add36>＋ 添加产品</button></div>
+<div id=list36></div><label>对比指标<select id=metric36></select></label><small id=diff36></small><div style="overflow:auto;max-height:46vh" id=grid36></div>
+<small>按保单年度对齐，金额单位为元。空白表示超出保障期、缺少数值或年化收益非正，可能亏损。预期利益不保证。生存总利益含已领现金，不等于退保金。</small></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), product='大家鸿享一生年金保险（分红型）'
+const admin=location.pathname.endsWith('/admin/');$('old36').hidden=!admin
+document.body.classList.toggle('admin',admin)
+$('heading').textContent=admin?'产品管理登录':'营销工作台登录'
+$('nav').textContent=admin?'返回工作台 ↗':'产品管理 ↗'
+$('nav').href=admin?'/planbook/':'/planbook/admin/'
+$('uploadBox').hidden=$('del').hidden=!admin
+$('login').hidden=!admin
+$('loading').hidden=admin
+$('logout').hidden=!admin
+if(!admin){
+ $('storage').textContent='方案仅保存在当前浏览器，请勿在共用设备保存'
+ $('search').placeholder='搜索产品、渠道、版本'
+ $('cloud').append($('msg'));$('cloud').append($('catalog'))}
+const changTitle='大家鸿享长盈年金保险（分红型）'
+const changNames=['保单年度','年末年龄','当期保费','身故保险金','现金价值','年金+红利累积','当年给付','预期年化单利','预期年化复利（IRR）','累计保费','乐享金','生存年金','满期金','当年演示红利','累积红利','年金累积余额','当年现金领取','预期生存总额','保证现金领取IRR','基本保额','保证年化单利']
+const hfTitle='大家鸿福优选终身寿险（分红型）',hfMax={1:70,3:69,5:68,10:65}
+const hfNames=['保单年度','年末年龄','当期保费','累计保费','身故/全残给付','现金价值','有效保额','当年演示红利','累计演示红利（不计息）','累积红利余额','当年现金领取','累计现金领取','基本保额','预期生存总额','保证现金领取IRR','预期年化复利（IRR）','保证年化单利','预期年化单利']
+const products={v:['大家佑享一生养老年金保险',{1:80,3:80,5:75,10:70},1000],e:['大家恒兴两全保险',{3:75,5:75},1000],
+ x:['大家欣享年年养老年金保险',{1:75,3:75,5:70},1000],
+ z:['大家久安99终身寿险',{1:70,3:70,5:70,6:70,10:65,20:55},1000],
+ p:['大家鸿裕相伴养老年金保险（分红型）',{1:80,3:75,5:75},10000],
+ y:['大家悦享年丰年金保险',{1:70,3:80,5:75},10000],
+ j:['大家传家金福终身寿险',{1:70,3:65,5:65,10:65,15:60,20:55,30:45},1000000],
+ l:['大家佑享长乐养老年金保险',{1:80,3:80,5:75,10:70},1000]
+}
+const common=['保单年度','年末年龄','当期保费','累计保费','身故给付','现金价值','基本保额','保证年化单利','保证现金领取IRR']
+const labels={v:common.concat('养老年金','累计领取','现价+累计领取'),e:['保单年度','年末年龄','当期保费','累计保费','身故/全残给付','现金价值','基本保额','保证年化单利','保证现金领取IRR','满期给付'],
+ x:common.concat('养老年金','祝寿金','满期给付','累计领取','现价+累计领取'),
+ z:['保单年度','年末年龄','当期保费','累计保费','身故/全残保险金','现金价值','基本保额','保证年化单利','保证年化复利（IRR）','有效保额','现价增长金额','当年现价递增率','现价同比增长率'],
+ p:common.concat('养老年金','乐养年金','当年演示红利','累积红利余额','年金累积余额','累计现金领取','预期生存总额','预期年化单利','预期年化复利（IRR）'),
+ y:common.concat('乐享金','生存年金','满期给付','累计现金领取','现价+累计领取','按2%累积演示','现价+演示余额'),
+ j:common,l:common.concat('养老年金','累计现金领取','现价+累计领取')
+}
+const presets={v:[1,2,3,4,5,9,10,11,7,8],e:[1,2,3,4,5,9,7,8],x:[1,2,3,4,5,9,10,11,12,13,7,8],z:[1,2,3,4,5,9,7,8],p:[1,2,4,5,9,10,11,15,7,8,16,17],y:[1,2,3,4,5,9,10,11,12,13,7,8],j:[1,2,3,6,4,5,7,8],l:[1,2,3,4,5,9,10,11,7,8]}
+const uni='大家悠享泰两全保险（万能型）',fixed='大家悦享年年年金保险'
+const unames=['保单年度','年末年龄','当期保费','累计保费','初始费用','入账金额','保证风险费','保证持续奖金','保证身故/全残','保证账户价值','保证现金价值','保证满期金','演示风险费','演示持续奖金','演示身故/全残','演示账户价值','演示现金价值','演示满期金','保证现金领取IRR','预期年化复利（IRR）','保证年化单利','预期年化单利']
+const fnames=['保单年度','年末年龄','当期保费','累计保费','生存年金','祝寿金','身故给付','现金价值','累计领取','现价+累计领取','保证现金领取IRR','基本保额','第6年起领取IRR','单年持有收益率','保证年化单利']
+let kind='d',names
+const notes={v:['按原表年末年龄，男满60岁、女满55岁起给付，年金为基本保额乘已交期数。'],e:['交费期与保险期联动，满期给付计入最后一年的现金流。'],
+ x:['养老年金按现金领取计算，祝寿金和满期给付单列。'],
+ z:['按未减保方案演算。现价同比增长率为与上年现金价值的比较，与保费现金流 IRR 口径不同。'],
+ p:['养老年金及乐养年金按年领取演示。红利不保证，可能为零，累积生息率为假设。','保证列按零红利及现金领取计算。预期列按所选领取方式计算，不重复计入已累积的给付。','身故给付与退保利益不可叠加。演示至年末年龄 106 岁。','年初交费、年末给付，实际以保险合同及正式演示为准。'],
+ y:['乐享金按趸交、3 年交第 5 年或 5 年交第 6 年给付。之后按原表给付生存年金。','满期年单列满期给付。保证收益按现金领取计算，不含生息。','2% 累积列为可选假设演示，不能与现金领取重复相加。','身故与退保不可叠加，实际以保险合同及正式演示为准。'],
+ j:['按基本保额反算年交保费，本渠道表基本保额最低 100 万元。','保证收益按各年交费和年末退保金计算，不含身故给付。','终身保障，原表演示至年末年龄 106 岁。','具体给付与承保条件以保险合同及正式演示为准。'],
+ l:['按原表年领方式演示，男年末年龄满 60 岁、女满 55 岁起给付，最早为第 1 年末。','保证收益按年初交费、年末现金领取及退保计算。','身故给付与退保利益不可叠加。终身保障，演示至年末年龄 106 岁。','具体给付与承保条件以保险合同及正式演示为准。'],
+ h:['未减保演示，红利可能为零，累积利率为假设。实际利益以合同及正式演示为准。','保证收益按年末现金价值计算，不含红利。身故或全残给付与退保金不可叠加。','预期生存总额含现金价值、累积红利余额及历年已领红利。IRR 按各期实际收付时点计算。','年化单利按收益除以各年累计保费之和计算。终身保障，原表演示至年末年龄 106 岁。'],
+ c:['预期收益为演示，非保证。红利可能为零，累积生息率为假设，具体以合同及正式演示为准。','当年给付分为乐享金、生存年金、满期金。累积时已计入余额，不可重复相加。','预期年化单利＝（现价＋累积余额＋历年现金领取－已交保费）÷各年累计保费之和。','预期年化复利按首次交费起的现金流计算（IRR）。保证现金领取IRR按零红利、给付直接领取计算。'],
+ g:['仅供内部核对。按导入时的 Excel 数值展示，未重新计算。','请核对原表中的投保条件、金额单位、领取时点与演示情景。','非保证利益具有不确定性。未读取到的数值留空。','具体给付条件以保险合同和公司正式演示为准。'],
+ u:['最低保证按 1% 演示，万能结息按 2.5% 默认演示，超出最低保证的收益不确定。','实缴期数为测算假设，合同约定 3 年交。未续交情景以合同约定为准。本表不含追加。','保证现金领取IRR按最低保证利率测算，前五年用退保金，第六年用满期金。账户价值、现金价值和满期金不能相加。','年化单利按收益除以各年累计保费之和计算。IRR 按年初交费、年末取回计算。'],
+ f:['按原表现金领取，第 6 年起每年领取累计已交保费的 2%，年末年龄 90 岁时另列祝寿金。','单年持有收益率＝（当年现金价值＋当年领取）÷上年末现金价值－1，从第6年起列示。','保证现金领取IRR 按年初交费、年末领取及该年末退保计算。身故给付与退保利益不叠加。','第6年起领取IRR 假设第5年末一次投入累计保费，忽略前5年资金成本，不代表全程收益。']
+}
+function setup(){
+ kind=source?.kind||'d';$('markBox').hidden=kind==='g';$('marks').checked=true
+ for(let k of ['d','c','u','f','h','p','y','j','l','x','z','e','v']){
+  let count=items.filter(x=>(x.table.kind||'d')===k).length
+  $(k==='e'?'state34':'stat'+k).textContent=source&&kind===k?'当前使用':count?'已导入 '+count+' 份':'未导入'
+ }
+ $('returns').hidden=!source;$('span34').hidden=kind!=='e';$('period').hidden=kind==='e'
+ if(kind==='g')return
+ let u=kind==='u',f=kind==='f',ch=kind==='c'
+ $('sample').hidden=!ch
+ let hf=kind==='h',spec=products[kind],p=kind==='p'
+ $('inputName').textContent=kind==='j'?'基本保险金额（元）':'每期保费（元）'
+ $('quick').style.display=kind==='j'?'none':''
+ $('annLabel').hidden=$('both').hidden=hf
+ $('mode').replaceChildren(...(hf?['红利现金领取','红利累积生息']:['年金与红利均现金领取','年金现金领取 · 红利累积','年金累积 · 红利现金领取','年金与红利均累积']).map((n,i)=>new Option(n,i)))
+ names=spec?labels[kind]:hf?hfNames:ch?changNames:u?unames:f?fnames:dnames
+ columns=spec?[...presets[kind]]:hf?[1,2,4,5,7,9,13,16,14,17,15]:ch?[1,2,3,4,5,6,13,20,18,7,8]:u?[2,3,10,11,16,17,20,18,21,19]:f?[1,2,3,4,5,7,8,9,14,10]:[1,2,4,5,6,7,10,19,14,20,15]
+ buildCols()
+ $('divOpts').hidden=u||f||!!spec&&!p;$('divHelp').hidden=u||f||ch||hf||!!spec
+ if(p||hf||ch||kind==='d'){
+  $('mode').value=ch||p?3:1;$('ar').value=ch||p?1.75:2;$('dr').value=1.75;$('ratio').value=1
+  $('standard').textContent=ch||p?'原表双累积 1.75%':'原表领取设置'
+ }
+ $('other').hidden=!(u||f||ch||hf||spec);$('actualBox').hidden=!u
+ $('note').textContent=notes[kind]?.join(' ')||''
+ $('tag').textContent=spec?spec[0]:hf?'分红险 · 鸿福优选（未减保）':ch?'分红险 · 鸿享长盈 L12360':u?'万能险 · 悠享泰':f?'固收年金 · 悦享年年':source?'分红险 · 鸿享一生 3.5%':'等待导入'
+ $('period').value=ch||kind==='y'||kind==='x'?'至 106 岁':u?'6 年':'终身'
+ $('term').replaceChildren(...(spec?Object.keys(spec[1]).map(Number):u?[3]:ch||f?[1,3,5]:[1,3,5,10]).map(x=>new Option(x===1?'趸交':x+' 年',x)))
+ $('term').disabled=u
+ $('prem').step=kind==="j"?1:spec||hf||ch||f?1000:1;$('prem').min=spec?spec[2]:hf||ch?10000:f?1000:1
+ let init=source?.init||{age:40,sex:1,term:3,prem:100000}
+ $('term').value=$('payment').value==='1'?1:$('payment').value==='2'&&init.term==1?3:init.term;spanOptions(init.span||8);$('sex').value=init.sex;$('prem').value=init.prem;$('actual').value=init.actual||3;ages(init.age)
+}
+const dnames=['保单年度','年末年龄','当期保费','累计保费','身故给付','现金价值','当年年金','演示红利','年金余额','红利余额','累积余额','累计年金','现价+年金合计','预期生存总额','保证现金领取IRR','预期年化复利（IRR）','年初年龄','基本保额','当年现金领取','保证年化单利','预期年化单利']
+let columns=[1,2,4,5,6,7,10],db,items=[],active,source,url
+const fields=['actual','age','sex','term','prem','mode','ar','dr','ratio','theme','density']
+function state(){return {...state36(),span:+$('span34').value,marks:$('marks').checked!==false,...Object.fromEntries(fields.map(k=>[k,k==='theme'||k==='density'?$(k).selectedIndex:+$(k).value])),columns:[...columns]}}
+function ages(age){
+ let max=products[kind]?products[kind][1][$("term").value]:kind==="h"?hfMax[$("term").value]:kind==="u"?75:kind==="f"||kind==="c"?(+$("term").value===1?80:75):{1:80,3:75,5:70,10:65}[$('term').value]
+ $('age').replaceChildren(...Array.from({length:max+1},(_,i)=>new Option(i+' 岁',i)))
+ $('age').value=Math.min(age,max)
+}
+$('marks').onchange=()=>render()
+function restore(s){
+ if(source?.params)$('liveFields').querySelectorAll('select').forEach((el,i)=>{if(source.params[i].options.includes(s.inputs?.[i]))el.value=s.inputs[i]})
+ reset36(s);$('marks').checked=true
+ for(let k of fields)if(k==='theme'||k==='density')$(k).selectedIndex=s[k];else if(k!=='age')$(k).value=s[k]??3
+ spanOptions(s.span)
+
+ ages(s.age);columns=[...s.columns];render()
+}
+const titles34=['保证年化单利','保证现金领取IRR','预期年化单利','预期年化复利（IRR）']
+const base34={p:[7,8,16,17],h:[16,14,17,15],c:[20,18,7,8],d:[19,14,20,15],u:[20,18,21,19],f:[14,10]}
+let rateIds=[],originalLength=0
+function dividendRates(){return rateIds}
+function spanOptions(want){
+ if(kind!=='e')return
+ const opts=+$('term').value===5?[8,10]:[6,8,10]
+ $('span34').replaceChildren(...opts.map(x=>new Option('保 '+x+' 年',x)))
+ $('span34').value=opts.includes(+want)?+want:opts[0]
+}
+$('span34').onchange=()=>render()
+function rateNote(){
+ if(kind==='g')return '按所选现金流计算，缺少数据时留空。预期利益不保证。'
+ if(kind==='u')return '保证与演示结算分别计算，演示部分不保证。'
+ if(fixed36()&&+$('ann36').value)return '预期按给付累积演示，生息率为假设，不保证。'
+ if(kind==='y'||!base34[kind]||kind==='f')return '无独立非保证利益，预期列与保证列采用同一现金流。'
+ return '保证按零红利现金领取，预期含演示分红，红利不保证。'
+}
+function prepareRates(){
+ names=[...names];originalLength=names.length
+ rateIds=[...(base34[kind]||(kind==='g'?[]:[7,8]))]
+ titles34.forEach((name,i)=>{
+  if(i>=rateIds.length)rateIds.push(names.length)
+  names[rateIds[i]]=name
+ })
+ $('note34').textContent=rateNote()+' 非正值留空。'
+}
+function flowRates(rows,premium,terminal,receipt){
+ let paid=0,base=0,taken=0,flows=[],last=0,valid=true
+ return rows.map((r,i)=>{
+  const p=premium(r),v=terminal(r),cash=receipt(r)
+  valid=valid&&+r[0]===i+1&&Number.isFinite(p)&&p>=0&&Number.isFinite(cash)&&cash>=0
+  if(!valid)return ['','']
+  paid+=p;base+=paid;taken+=cash;flows.push(last-p);last=cash
+  if(!base||!Number.isFinite(v)||v<0)return ['','']
+  let a=0,b=100,end=v+cash
+  const balance=x=>flows.reduce((t,f)=>(t+f)*(1+x),0)+end
+  let irr='',positive=false,multiple=false
+  for(const f of flows){if(f>0)positive=true;if(f<0&&positive)multiple=true}
+  if(!multiple&&balance(0)>0&&balance(b)<0){
+   for(let j=0;j<60;j++){let m=(a+b)/2;if(balance(m)>0)a=m;else b=m}
+   irr=(a*100).toFixed(2)+'%'
+  }
+  return [((v+taken-paid)*100/base).toFixed(2)+'%',irr]
+ })
+}
+function populateRates(rows,s){
+ if(kind==='y'){
+  const expected=flowRates(rows,r=>r[2],r=>r[15],()=>0)
+  rows.forEach((r,i)=>r.push(...expected[i]))
+ }else if(!base34[kind]||kind==='f'){
+  for(const r of rows)r.push(r[rateIds[0]],r[rateIds[1]])
+ }
+}
+$('showRates').onclick=()=>{
+ const rates=dividendRates()
+ columns=[...columns.filter(k=>!rates.includes(k)),...rates]
+ render()
+}
+let calcCache36=null;let serial=0;async function render(){if(admin)return;let job=++serial;sync36();snapshot36=null;$('join36').disabled=true;$('actualPremium36').textContent=''
+ const s=state(),c=$('poster')
+ $('ar').disabled=!(s.mode&2);$('dr').disabled=!(s.mode&1)
+ $('summary').textContent='选择表格列 · 已选 '+(2+columns.length)+' 列'
+ $('cols').querySelectorAll('input').forEach((el,i)=>el.checked=columns.includes(+el.value))
+ let ok=kind==="g"||!!source&&(kind==='p'||kind==='h'||kind==='d'||kind==='c'?['prem','ar','dr']:['prem']).every(k=>$(k).disabled||($(k).value!==''&&$(k).validity.valid))&&s.prem<=1e9&&(kind!=='u'||$('settle36').validity.valid)&&(!fixed36()||$('interest36').validity.valid)&&Object.values(s.custom36).every(v=>!v.trim()||v.trim().split(/[，,\s]+/).every(x=>/^[1-9]\d{0,2}=\d{1,12}(\.\d{1,2})?$/.test(x)))
+ for(let id of ['save','zoom','png','mexport','msave','enlarge'])$(id).disabled=!ok
+ $('del').disabled=!active
+ $('empty').hidden=ok;c.style.display=ok?'block':'none'
+ $('hint').textContent=products[kind]?(kind==='j'?'基本保额最低 100 万元':'保费最低 '+products[kind][2]+' 元，按千元递增。请核对生息率。'):kind==='h'||kind==='c'?'最低 1 万元，按千元递增。请检查生息率。':kind==='f'?'请输入 1000 元的正整数倍，最高 10 亿元':source?'请检查保费（1 至 10 亿整数元）及生息率（0 至 10%）':'请在后台导入已适配的大家人寿计算器'
+ if(!ok){if(!source)$('hint').textContent='暂无匹配产品，请调整筛选或在后台发布已适配的演算表。';if(source)$('hint').textContent='请核对投保条件、生息率和手填金额格式';c.width=1;$('rateRead').textContent='';$('rateHint').textContent='请先检查投保条件';return}
+ for(let id of ['save','zoom','png','mexport','msave','enlarge'])$(id).disabled=true
+ c.style.display='none';$('rateRead').textContent='';$('empty').hidden=false;$('hint').textContent='云端计算中…'
+ await new Promise(done=>setTimeout(done,source?.params?750:220))
+ if(job!==serial)return
+ let rows
+ try{
+  const request={id:active.id,state:Object.fromEntries(['span','actual','age','sex','term','prem','mode','ar','dr','ratio','settle36'].map(k=>[k,s[k]]))}
+  const key=JSON.stringify(request)
+  if(calcCache36?.key===key)rows=calcCache36.rows.map(r=>r.slice())
+  else{rows=await api('calc',request);if(job===serial)calcCache36={key,rows:rows.map(r=>r.slice())}}
+ }
+ catch(e){if(job===serial)$('hint').textContent=e.message;return}
+ if(job!==serial)return
+ $('empty').hidden=true;c.style.display='block'
+ for(let id of ['save','zoom','png','mexport','msave','enlarge'])$(id).disabled=false
+ if(!$('returns').hidden){
+  populateRates(rows,s);enrich36(rows,s);$('join36').disabled=false
+  let rates=dividendRates(),picked=rates.filter(k=>columns.includes(k)).length
+  const r=rows[Math.min(9,rows.length-1)]
+  $('rateHint').textContent='已选 '+picked+'/4 项'+(kind==='g'?' · 请先在上方选择现金流列':'')
+  $('rateRead').textContent=r?'第 '+r[0]+' 年　'+rates.filter(k=>parseFloat(r[k])>0).map(k=>names[k]+' '+r[k]).join('　'):''
+ }
+ draw(c,s,rows)
+}
+function rateColumn(k){return /IRR|年化复利|年化单利|单利收益率|单年持有收益率/i.test(names[k])}
+function milestones(s,all,rows){
+ const out=new Map(),num=v=>Math.round(v).toLocaleString('en-US')+'元'
+ const put=(r,a,b)=>{if(r&&rows.includes(r)&&!out.has(r))out.set(r,[a,b])}
+ const k=kind,paid=k==='u'?s.actual:s.term,first=all[0],last=all.at(-1)
+ if(k==='u'){
+  put(first,'约定3年交','本方案实缴'+paid+'期')
+  put(all[paid-1],'累计实缴',num(all[paid-1][3]))
+  put(last,'满期金（保证）',num(last[11]))
+  return out
+ }
+ const life=['h','j','z'].includes(k),cv=k==='c'?4:k==='f'?7:5
+ const benefit=r=>({c:r[6],d:r[6],p:r[9]+r[10],l:r[9],v:r[9],x:r[9]+r[10]+r[11],y:r[9]+r[10]+r[11],f:r[4]+r[5]})[k]||0
+ const ann=all.find(r=>benefit(r)>0),acc=fixed36()?+s.ann36:['c','p','d'].includes(k)&&(s.mode&2)
+ const cost=first[2]*paid
+ put(first,paid===1?'一次缴清':'前'+paid+'年缴费', '总保费'+num(cost))
+ if(life){
+  let r=rows.find(r=>r[0]>=paid&&r[0]>1)
+  put(r,'第'+r?.[0]+'年'+((k==='h'||k==='z')?'身故/全残':'身故')+'给付',r?num(r[4]):'')
+ }
+ if(ann)put(ann,ann[1]+'岁首笔'+(['c','y'].includes(k)?'乐享金':'年金'),num(benefit(ann))+(acc?'转入累积':''))
+ const hit=all.find(r=>r[0]>=paid&&Math.round(r[cv])>Math.round(cost))
+ if(hit){
+  const r=rows.find(r=>r[0]>=hit[0]&&!out.has(r)&&r[cv]>cost)
+  if(r&&r[0]-hit[0]<=2)put(r,'第'+hit[0]+'年末','现价超过总保费')
+ }
+ if(k==='e')put(last,'第'+s.span+'年满期',num(last[9]))
+ if(k==='f'){let r=all.find(r=>r[5]>0);if(r)put(r,'90岁祝寿金',num(r[5]))}
+ if(['c','y','x'].includes(k))put(last,'106岁满期给付',num(last[k==='c'?12:11]))
+ if(life){
+  for(let age of [60,80,100]){
+   let r=rows.find(x=>x[1]===age)
+   if(r)put(r,age+'岁末现金价值',num(r[5]))
+  }
+ }else{
+  for(let age of [65,80,100]){
+   let r=rows.find(x=>x[1]===age)
+   if(!r||!ann||r[0]<=ann[0])continue
+   let list=all.slice(0,r[0]).filter(x=>benefit(x)>0)
+   put(r,age+'岁 · '+list.length+'次给付', (acc?'累计转入':'累计领取')+num(list.reduce((a,x)=>a+benefit(x),0)))
+  }
+ }
+ return out
+}
+function draw(c,s,all){
+ const [dark,accent,tint]=[['#112f4a','#efc884','#fff2d6'],['#104e48','#9ae0c3','#d9f5ec'],['#953e23','#ffda8f','#ffebd6']][s.theme]
+ let rows=all.filter(([y,age])=>kind==='u'||s.density===1||y===1||(kind!=='g'&&y===s.term)||(['c','y'].includes(kind)&&(y===5||y===7))||(['p','l','x','v'].includes(kind)&&[55,60,90,s.age+11].includes(age))||y===6||y===all.at(-1)[0]||(kind!=='g'&&[60,65,70,80,90,100].includes(age))||(s.density!==3&&(y%5===0||y<=(s.density===2?25:10))))
+ let keys=[0,...s.columns],side=kind!=="g"&&s.marks!==false?284:0,w=Math.max(1140,keys.length*148)+side,extra=keys.some(rateColumn)?32:0,h=360+rows.length*46
+ const extra36=(s.heading36?40:0)+(s.contact36?36:0)+(s.planText36&&+s.plan36?36:0)
+ c.width=w;c.height=h-66+extra36;const ctx=c.getContext('2d')
+ function rect(x,y,width,height,color){ctx.fillStyle=color;ctx.fillRect(x,y,width,height)}
+ function txt(str,x,y,size,color,max=w-80,align='left',bold=400){
+ ctx.font=bold+' '+size+'px "PingFang SC","Microsoft YaHei",sans-serif';ctx.fillStyle=color;ctx.textBaseline='middle';ctx.textAlign=align;ctx.fillText(str,x,y,max)}
+ const band=['#9dc2e5','#a5d9cb','#f3bf99'][s.theme],ink=['#406f99','#236556','#93471b'][s.theme]
+ rect(0,0,w,c.height,'white');rect(0,0,w,89,band);paint36(ctx,w,s,band)
+ const title=products[kind]?.[0]||({h:hfTitle,c:changTitle,g:source.title,u:uni,f:fixed})[kind]||product
+ let fmt=x=>typeof x==='number'?(kind==='g'?x.toLocaleString('en-US',{maximumFractionDigits:6}):Math.round(x).toLocaleString('en-US')):x
+ const amount=n=>n%1000===0&&n>=10000?n/10000+'万':Number(n.toFixed(2)).toLocaleString('zh-CN')+'元'
+ const center=(v,y,size,color)=>txt(v,w/2,y,size,color,w-60,'center',700)
+ center(title,46,Math.min(52,Math.round(w*.032)), '#102331')
+ if(kind==='g'){
+  center(source.params?source.params.map((f,i)=>f.name+' '+s.inputs[i]).join('　'):source.info||'原表利益演示',128,30,ink)
+  center(source.sheet,181,28,ink)
+ }else{
+  const year=({c:s.term===5?6:5,y:s.term===5?6:5,d:6,f:6,p:Math.max(1,(s.sex===1?60:55)-s.age),x:Math.max(1,(s.sex===1?60:55)-s.age),v:Math.max(1,(s.sex===1?60:55)-s.age),l:Math.max(1,(s.sex===1?60:55)-s.age)})[kind]
+  const premium=amount(all[0][2])
+  const pay=kind==='u'?'每年'+premium+' 约定3年':s.term===1?'趸交'+premium:'每年'+premium+' 缴'+s.term+'年'
+  const first=year?'　'+(s.age+year)+'岁开始领取':''
+  const period=kind==='e'?'保障'+s.span+'年':['c','y','x'].includes(kind)?'保至106岁':kind==='u'?'保障6年':'保障终身'
+  let detail=''
+  if(['c','d','p'].includes(kind))detail=['年金和分红现金领取','年金领取，分红累积','年金累积，分红领取','年金加分红累积生息'][s.mode]
+  if(kind==='h')detail=(s.mode?'红利累积生息':'红利现金领取')+' · 未减保'
+  if(['c','d','p','h'].includes(kind)&&s.ratio!==1)detail=s.ratio===0?(kind==='h'?'未减保':'年金'+(s.mode&2?'累积':'领取'))+' · 零红利':detail+' · 演示红利×'+Math.round(s.ratio*100)+'%'
+  if(kind==='e')detail='满期给付'+amount(all.at(-1)[9])
+  if(kind==='j')detail='基本保额'+amount(s.prem)
+  if(kind==='u')detail='实缴'+s.actual+'期'
+  if(kind==='z')detail='未减保 · 有效保额按原表递增'
+  if(kind==='v'||kind==='l'||kind==='x')detail='养老年金按年领取'
+  if(kind==='f'||kind==='y')detail='年金现金领取'
+  if(fixed36()&&+s.ann36)detail='给付累积 '+s.interest36+'%（假设）'
+  if(kind==='u')detail+=' · 假设结算 '+s.settle36+'%'
+  if('cdhp'.includes(kind)&&s.ratio)detail+=((s.mode&2)?' 年金'+s.ar+'%':'')+((s.mode&1)?' 红利'+s.dr+'%':'')
+  center(s.age+'岁'+(s.sex===1?'男士':'女士')+'　'+pay+first+'　'+period+'　'+detail,119,Math.min(35,w*.022),ink)
+ }
+ if(s.heading36)center(s.heading36,163,27,ink)
+ ctx.translate(0,-66+(s.heading36?40:0))
+ let width=(w-40-side)/keys.length
+ rect(20,215,w-40,62,band)
+ keys.forEach((k,i)=>{
+  const n=names[k],x=20+width*(i+.5)
+  if(i)rect(20+width*i,215,1,62,'white')
+  const split=({'保单年度':2,'年末年龄':2,'预期年化复利（IRR）':6,'保证现金领取IRR':6,'预期年化单利':2,'保证年化单利':2,'年金+红利累积':5})[n]|| (n.length>=4?Math.ceil(n.length/2):0)
+  if(split){txt(n.slice(0,split),x,232,22,'#15334b',width-10,'center',600);txt(n.slice(split),x,260,22,'#15334b',width-10,'center',600)}
+  else txt(n,x,246,23,'#15334b',width-10,'center',600)
+ })
+ rows.forEach((r,j)=>{
+  let y=277+j*46,hi=s.rows36.trim()?s.rows36.split(/[，,\s]+/).map(Number).includes(r[0]):r[0]===6||(kind!=='g'&&[60,65,80,100].includes(r[1]))
+  rect(0,y,w,46,hi?(s.theme===0?"#e4eff8":tint):j%2?'#f4f7f8':'white')
+  keys.forEach((k,i)=>{
+   rect(20+width*i,y,1,46,'#d4e1eb')
+   if(s.focus36===String(k))rect(21+width*i,y,width-1,46,'#3993cc24')
+   if(r[k]===0&&/年金|祝寿金|当期保费/.test(names[k]))return
+   if(rateColumn(k)&&!(Number.parseFloat(r[k])>0))return
+   txt(fmt(r[k]??""),20+width*(i+.5),y+23,23,dark,width-14,'center',hi?700:400)
+  })
+ })
+ if(side){
+  let x=w-20-side,mid=x+side/2
+  rect(x,215,2,62,'white');txt('备注',mid,246,24,'#15334b',side-10,'center',700)
+  rect(x,277,side,rows.length*46,'white')
+  const marks=milestones(s,all,rows)
+  let bottom=0
+  rows.forEach((r,i)=>{
+   if(!marks.has(r))return
+   let next=i+1
+   while(next<rows.length&&!marks.has(rows[next]))next++
+   const start=Math.max(bottom,i-(next===i+1?1:0)),end=Math.min(next,i+2)
+   const y=277+start*46,height=(end-start)*46
+   bottom=end
+   rect(x,y,side,height,s.theme===0?'#f1f7fc':tint)
+   rect(x,y,side,1,'#cbd8df')
+   const [a,b]=marks.get(r),small=height===46
+   txt(a,mid,y+height/2-(small?11:15),small?18:21,dark,side-14,'center',500)
+   txt(b,mid,y+height/2+(small?10:15),small?19:23,ink,side-14,'center',700)
+   rect(x,y+height-1,side,1,'#cbd8df')
+  })
+  rect(x,277,1,rows.length*46,'#cedae1');rect(x+side-1,277,1,rows.length*46,'#cedae1')
+ }
+ const top=277+rows.length*46
+ rect(20,top,w-40,1,'#bdcdd6')
+ const foot=kind==='g'?'原表数据仅供内部核对，投保条件及金额单位以原表为准。':
+ '仅供内部交流，金额单位为元。'+(['c','p','h','d'].includes(kind)?'红利不保证，可能为零。累积生息率为假设。':kind==='u'?'最低保证利率1%，假设结算利率'+s.settle36+'%，超出保证部分不确定。':fixed36()&&+s.ann36?'给付累积为假设演示。':'')+'具体利益以合同及正式演示为准。'
+ let line=extra?'收益率只列正值，空白年度可能亏损。':''
+ if(kind==='f'&&keys.includes(12))line+='第6年起领取IRR忽略前5年资金成本。'
+ if(fixed36()&&+s.ann36)line+='给付按年末转入累积，累计领取列为现金领取口径。';if(kind==='u')line+='实缴期数为假设，未续交以合同约定为准。'
+ if(['c','p','d'].includes(kind)&&(s.mode&2))line+='累计转入不含利息，给付已计入累积余额，请勿重复相加。'
+ if(extra&&rateIds.slice(2).some(k=>keys.includes(k)))line+=rateNote()
+ if(!line)line='退保可能产生损失，身故给付与退保金不可叠加。'
+ txt('ⓘ  '+foot,24,top+29,20,'#596c79',w-48)
+ if(keys.some(k=>names[k].includes('手填')))line+=' 手填仅作计划，未重算保单利益。'
+ if(s.contact36)center(s.contact36,top+97,23,ink)
+ if(+s.plan36&&s.planText36)center('计划备注 · '+s.planText36+'（未重算）',top+(s.contact36?133:97),23,ink)
+ if(s.stamp36){ctx.save();ctx.globalAlpha=.085;for(let y=365;y<top;y+=390)center(s.stamp36,y,72,ink);ctx.restore()}
+ txt(line,49,top+59,20,'#596c79',w-72)
+}
+function say(v){$('msg').textContent=v}
+function select(id){
+ active=items.find(x=>x.id===id);source=active?.table;setup()
+ $('desc').textContent=active?[...(admin?[active.file]:[]),active.typ,active.group,active.table.kind==='g'?'旧记录，仅后台保留':'专用演算'].join(' · '):'暂无匹配的演算表'
+ $('count').textContent=items.length+' 份'
+ $('del').disabled=!active; $('history').replaceChildren()
+ if(active){
+  $('books').value=active.id
+  active.history.forEach(s=>{
+   let b=document.createElement('button');b.textContent=s.age+'岁'+(s.sex===1?'男':'女')+' · '+s.term+'年交 · '+(kind==='j'?'保额':'')+s.prem+'元 · '+(kind==='u'?'实缴'+s.actual+'期 · ':'')+s.date
+   if(kind==='e')b.textContent+=' · 保'+s.span+'年'
+   if(kind==='g')b.textContent='原表 · '+s.columns.length+' 个选配列 · '+s.date; b.onclick=()=>restore(s);$('history').append(b)
+  })
+  if(!admin&&!$('payment').value&&active.history.length)return restore(active.history[0])
+ }
+ render()
+}
+async function api(path,payload={},meta){
+ const headers={'X-Planbook':'3','X-View':admin?'admin':'front'}
+ if(meta)headers['X-Meta']=encodeURIComponent(JSON.stringify(meta))
+ const res=await fetch('/planbook/api/'+path,{method:'POST',headers,body:meta||typeof payload==='string'?payload:JSON.stringify(payload)})
+ if(admin&&res.status===401){$('login').hidden=false;$('app').hidden=true}
+ const data=await res.json().catch(()=>({}))
+ if(!res.ok)throw Error(data.detail||'服务异常，请检查网络或稍后重试')
+ return data
+}
+$('sync').onclick=()=>refresh(active?.id).catch(e=>say(e.message))
+if(!admin&&typeof window!=='undefined'){
+ const check=async()=>{
+  if(document.hidden)return
+  try{
+   const list=await api('list')
+   if(list.map(x=>x.id).join()!==items.map(x=>x.id).join()){
+    const prev=active?.id, saved=active?state():null
+    await refresh(prev,list)
+    if(saved&&active?.id===prev)restore(saved)
+    say('产品库已更新，请在下拉列表选择产品')
+   }
+  }catch(e){say(e.message)}
+ }
+ window.addEventListener('pageshow',e=>{if(e.persisted)check()})
+ document.addEventListener('visibilitychange',check)
+ setInterval(check,60000)
+}
+async function refresh(id,list){
+ calcCache36=null;items=list||await api('list')
+ $('loading').hidden=true
+ if(!admin){
+  basket36=basket36.filter(x=>items.some(t=>t.id===x.id))
+  compare36()
+ }
+ if(!admin)for(const item of items){
+  try{item.history=JSON.parse(localStorage.getItem('pb32:'+item.id)||'[]')}catch{item.history=[]}
+ }
+ $('app').hidden=false;$('login').hidden=true
+ for(let k of ['company','group','typ']){
+ $('filter'+k).replaceChildren(new Option({company:'全部公司',group:'全部类型',typ:'全部险种'}[k],''),...[...new Set(items.map(x=>x[k]))].map(x=>new Option(x,x)))
+ }
+ $('search').value='';filter(id)
+}
+function filter(id){
+ let a=items.filter(x=>match36(x)&&['company','group','typ'].every(k=>!$('filter'+k).value||$('filter'+k).value===x[k])&&[x.name,x.file,x.channel,x.version].join(' ').includes($('search').value.trim()))
+ $('books').replaceChildren(...a.map(x=>new Option(x.company+' · '+x.name+' · '+x.version+' · '+x.channel,x.id)))
+ if(admin){
+ $('versions').replaceChildren(...a.map(x=>{
+ const p=document.createElement('p'),b=document.createElement('button')
+ b.textContent=x.name+' · '+x.version
+ b.onclick=()=>{select(x.id);$('cloud').scrollIntoView()}
+ p.append(b,document.createElement('br'),x.company+' · '+x.typ+' · '+x.channel+' · '+x.file)
+ if(x.table.kind==='g'){
+  const retry=document.createElement('button');retry.textContent='重新识别专用产品'
+  retry.onclick=async()=>{
+   if(!confirm('用云端原件识别并另存为未发布版本？原版本保持不变。'))return
+   retry.disabled=true
+   try{const r=await api('recognize',{id:x.id});await refresh(r.id);say('识别成功，请在清单核对后发布新版本。')}catch(e){alert(e.message)}finally{retry.disabled=false}
+  }
+  p.append(retry)
+  p.append('　旧通用记录 · 仅后台保留');return p
+ }
+ const toggle=document.createElement('button')
+ toggle.textContent=x.published?'下架':'发布到前台'
+ toggle.className=x.published?'':'primary'
+ toggle.onclick=async()=>{
+  const detail=x.table.kind==='g'?[x.table.title,x.table.info,x.table.labels.join('、')].join(' · '):x.name
+  if(!confirm(x.published?'确认下架 '+x.name+'？已保存的图片不会撤回。':'任何人均可免登录查看该版本及演示数据。请确认已获授权且已去除客户信息。\n'+detail+'\n确认发布？'))return
+  toggle.disabled=true
+  try{await api('publish',{id:x.id,published:!x.published});await refresh(x.id)}
+  catch(e){toggle.disabled=false;alert(e.message)}
+ }
+ p.append(document.createElement('br'),x.published?'已发布　':'未发布　',toggle)
+ return p
+ }))
+ }
+ select(a.find(x=>x.id===id)?.id||a[0]?.id)
+}
+for(let k of ['filtercompany','filtergroup','filtertyp','search'])$(k).oninput=()=>filter(active?.id)
+$('login').onsubmit=async e=>{
+ e.preventDefault()
+ try{await api('login',$('password').value);$('password').value='';await refresh()}catch(e){$('error').textContent=e.message}
+}
+$('logout').onclick=async()=>{await api('logout');location.reload()}
+$('file').onchange=async e=>{
+ let files=[...e.target.files];e.target.value='';e.target.disabled=true
+ let success=0,id,errors=[]
+ for(let f of files){
+  say('服务器正在解析 '+f.name)
+  try{
+   if(f.size>20000000)throw Error('超过20 MB')
+   const meta={file:f.name,channel:$('channel').value,version:$('version').value}
+   let r=await api('upload',f,meta)
+   id=r.id;success++
+  }catch(err){errors.push(f.name+' '+err.message)}
+ }
+ e.target.disabled=false
+ if(id)await refresh(id)
+ say('已导入专用表 '+success+' 份。'+errors.join('；'))
+}
+$('books').onchange=e=>select(e.target.value)
+$('del').onclick=async()=>{if(active&&confirm('从服务器删除 '+active.name+'（'+active.version+'）的原件、演算数据和全部历史方案？'))try{await api('remove',{id:active.id});await refresh()}catch(e){say(e.message)}}
+$('save').onclick=async()=>{
+ try{let id=active.id;localStorage.setItem('pb32:'+id,JSON.stringify([{...state(),date:new Date().toLocaleString('zh-CN')},...active.history].slice(0,10)));await refresh(id);say('方案已保存到本浏览器');$('msave').textContent='已保存 ✓';setTimeout(()=>$('msave').textContent='保存方案',1800)}catch(e){say(e.message)}
+}
+for(let k of fields)$(k).oninput=()=>{if(k==='term'){spanOptions($('span34').value);ages(+$('age').value)}render()}
+for(let n of [1,5,10,20,50,100]){
+ let b=document.createElement('button');b.textContent=n+'万';b.style.padding='6px 4px';b.onclick=()=>{$('prem').value=n*10000;render()};$('quick').append(b)
+}
+function buildCols(){
+ $('cols').replaceChildren();prepareRates();schema36()
+ $('focus36').replaceChildren(new Option('不高亮列',''),...names.map((n,i)=>new Option(n,i)))
+ const rates=dividendRates(),rest=required36.concat(names.map((_,i)=>i).filter(i=>i&&!required36.includes(i)&&!rates.includes(i)))
+ for(const k of [...rates,...rest]){
+ if([rates[0],rates[2],rest[0]].includes(k)){
+ const h=document.createElement('strong')
+ h.textContent=k===rates[0]?'保证利益 · 现金领取':k===rates[2]?(['p','h','d','c'].includes(kind)?'预期利益 · 按所选演示分红计算':'预期利益'):'保单利益明细'
+ $('cols').append(h)
+ }
+ let n=names[k]
+ if(kind==='u'&&[6,12,derived36['累计入账金额']].includes(k)){let h=document.createElement('strong');h.textContent=k===6?'保底利率演示':k===12?'结算利率演示':'汇总';$('cols').append(h)}
+ if(!k)continue
+ let l=document.createElement('label'),el=document.createElement('input');el.type='checkbox';el.value=k
+ el.disabled=required36.includes(k);el.onchange=()=>{
+  if(el.checked&&columns.length>=30){el.checked=false;return alert('请先取消一列')}
+  if(names[k]==='计划领取·手填')$('plan36').value=el.checked?'1':'0';if(!el.checked&&columns.length===1){el.checked=true;return}
+  columns=el.checked?[...columns,k]:columns.filter(i=>i!==k);render()
+ }
+ l.append(el,n);$('cols').append(l)
+}}
+$('sample').onclick=()=>restore({...state(),sex:2,age:40,prem:100000,term:3,mode:3,ratio:1,ar:2,dr:2,density:1,columns:[1,2,3,4,5,6,20,18,7,8]})
+$('standard').onclick=()=>restore({...state(),ratio:1,mode:['p','c'].includes(kind)?3:1,dr:1.75,ar:['p','c'].includes(kind)?1.75:2})
+$('both').onclick=()=>restore({...state(),mode:3,dr:2,ar:2})
+$('zoom').onclick=()=>{$('poster').style.width=$('poster').style.width==='1050px'?'100%':'1050px';$('zoom').textContent=$('poster').style.width==='1050px'?'适应宽度':'放大查看'}
+function exportPicture(){
+ if($('png').disabled)return
+ const name=(active?.name||'计划书')+'-'+($('age').value||'')+'.png'
+ $('tip').textContent='正在生成图片…'
+ $('image').removeAttribute('src')
+ $('original').hidden=$('download').hidden=true
+ $('pop').showModal()
+ $('poster').toBlob(async blob=>{
+  if(!blob){$('tip').textContent='图片过大，请减少年度或列数';return}
+  if(url)URL.revokeObjectURL(url)
+  url=URL.createObjectURL(blob)
+  let link=url,tip='本地图片，请下载保存。'
+  if($('online').checked){
+   try{
+    const r=await fetch('/planbook/api/png',{method:'POST',headers:{'X-Planbook':'3'},body:blob})
+    if(!r.ok)throw Error()
+    link=(await r.json()).url
+    tip='长按下方图片保存或转发。若无菜单，请点「打开原图」再长按。临时链接最多有效 10 分钟，请转发图片本身。'
+   }catch{tip='临时图片生成失败，已切换本地下载。请使用系统浏览器。'}
+  }
+  $('image').src=$('original').href=$('download').href=link
+  $('tip').textContent=tip
+  $('download').download=name||'计划书.png'
+  $('original').hidden=$('download').hidden=false
+ },'image/png')
+}
+$('png').onclick=exportPicture
+$('closeBtn').onclick=()=>$('pop').close()
+$('msave').onclick=()=>$('save').click()
+$('mview').onclick=()=>$('preview').scrollIntoView({behavior:'smooth'})
+$('mexport').onclick=exportPicture
+$('enlarge').onclick=()=>$('zoom').click()
+let resetting=false
+function openPassword(reset){
+ resetting=reset
+ $('pwform').reset()
+ $('pwe').textContent=''
+ $('pwTitle').textContent=reset?'重置管理密码':'修改管理密码'
+ $('oldLabel').textContent=reset?'超级密码':'原管理密码'
+ $('oldpw').autocomplete=reset?'off':'current-password'
+ $('change').showModal()
+}
+$('change').onclose=()=>$('pwform').reset()
+$('recover').onclick=()=>openPassword(true)
+$('pwOpen').onclick=()=>openPassword(false)
+$('pwClose').onclick=()=>$('change').close()
+$('pwform').onsubmit=async e=>{
+ e.preventDefault()
+ if($('nextpw').value!==$('confirmPw').value){$('pwe').textContent='两次输入不一致';return}
+ try{
+  await api(resetting?'reset':'password',{old:$('oldpw').value,new:$('nextpw').value})
+  $('pwform').reset();alert('密码已修改，所有设备需重新登录。');location.reload()
+ }catch(err){$('pwe').textContent=err.message}
+}
+const group36={z:1,j:1,f:2,l:2,x:2,y:2,v:2,u:3,c:4,d:4,p:4,h:5,e:6}
+const fixed36=()=> 'flxyv'.includes(kind)
+function match36(x){
+ const k=x.table.kind||'d',short=['e','u'].includes(k)
+ return (!$('horizon').value||+$('horizon').value===(short?2:1))&&(!$('family').value||+$('family').value===group36[k])&&(!short||$('payment').value!=='1')
+}
+for(const id of ['horizon','family','payment'])$(id).onchange=()=>filter(active?.id)
+const extras36=['cover36','settle36','ann36','interest36','heading36','stamp36','contact36','focus36','plan36','planText36','rows36']
+const defaults36=['0','2.5','0','2','','','','','0','','']
+let required36=[],derived36={},manual36=[],snapshot36=null,basket36=[]
+function reset36(s={}){
+ extras36.forEach((id,i)=>$(id).value=s[id]??(id==='ann36'&&kind==='y'?'1':defaults36[i]))
+ $('uni36').hidden=kind!=='u';$('fixed36').hidden=!fixed36()
+ $('planBox36').hidden=!'zjh'.includes(kind)
+ document.querySelectorAll('#manual36 input').forEach(el=>el.value=s.custom36?.[el.dataset.key]||'')
+}
+function state36(){
+ return {...Object.fromEntries(extras36.map(id=>[id,$(id).value])),custom36:Object.fromEntries([...document.querySelectorAll('#manual36 input')].map(x=>[x.dataset.key,x.value]))}
+}
+function schema36(){
+ derived36={};manual36=[];$('manual36').replaceChildren()
+ function add(n){let i=names.indexOf(n);if(i<0)i=names.push(n)-1;return derived36[n]=i}
+ required36=[add('年初年龄'),1,2,kind==='c'?9:3]
+ if(kind==='u')add('累计入账金额')
+ else{
+  if(kind!=='z')['现价增长额','现价增长率','现价年增长率'].forEach(add)
+  if(!'cdhp'.includes(kind))['保证增长率','保证年增长率'].forEach(add)
+  if(fixed36()||'cdp'.includes(kind))['年金合计','年领取比例','累计给付','年金累积生息'].forEach(add)
+  if(kind==='y'){names[14]='给付演示余额';names[15]='现价+演示余额'}
+  if('cdhp'.includes(kind)){
+   for(const prefix of ['保证','预期'])for(const tail of ['增长额','增长率','年增长率','倍数'])add(prefix+tail)
+   for(const n of ['预期身故金','有效保额'].filter(n=>!names.includes(n))){
+    manual36.push(n);add(n+'·手填')
+   }
+  }
+ }
+ for(const n of ['保证生存总利益','预期生存总利益']){
+  if(n[0]==='预'&&names.includes('预期生存总额'))names[names.indexOf('预期生存总额')]=n
+  add(n)
+ }
+ if(kind==='e')for(const n of ['年金','年金累积生息','累计领取','年领取比例（%）']){manual36.push(n);add(n+'·手填')}
+ if('zjh'.includes(kind)){manual36.push('计划领取');add('计划领取·手填')}
+ for(const n of manual36){
+  let l=document.createElement('label'),el=document.createElement('input');el.dataset.key=n;el.placeholder='如 5=1000 10=2000';el.maxLength=1600;el.onchange=()=>{if(n==='计划领取'&&el.value)$('plan36').value='1';if(el.value)columns=[...new Set([...columns,derived36[n+'·手填']])];render()};l.append(n,el);$('manual36').append(l)
+ }
+ $('customBox36').hidden=!manual36.length
+ if(kind==='h')columns=[1,2,3,5,4,16,14,7,9,13,17,15,derived36['预期年增长率']]
+ if(kind==='u')columns.push(derived36['累计入账金额'])
+ reset36()
+}
+function sync36(){
+ if(!required36.length)return
+ columns=[...required36,...new Set(columns.filter(i=>names[i]&&!required36.includes(i)&&i>0))]
+ if($('plan36').value==='1'&&derived36['计划领取·手填']&&!columns.includes(derived36['计划领取·手填']))columns.push(derived36['计划领取·手填'])
+ $('marks').checked=true;$('interest36').disabled=!+$('ann36').value
+ $('planText36').hidden=!+$('plan36').value
+ $('art36').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===+$('cover36').value))
+ $('order36').replaceChildren()
+ for(let i=4;i<columns.length;i++){
+  let b=document.createElement('button');b.textContent='← '+names[columns[i]];b.onclick=()=>{if(i>4){[columns[i-1],columns[i]]=[columns[i],columns[i-1]];render()}};$('order36').append(b)
+ }
+ $('note34').textContent=rateNote()+' 年化非正值留空。'
+}
+function enrich36(rows,s){
+ let income=0,account=0,deposit=0,prev,acc=fixed36()&&+s.ann36
+ const pct=(a,b)=>b?(100*a/b).toFixed(2)+'%':'',data=[]
+ for(const r of rows){
+  const cv=r[kind==='c'?4:kind==='f'?7:kind==='u'?10:5],paid=r[required36[3]]
+  const a=({c:r[6],d:r[6],p:r[9]+r[10],l:r[9],v:r[9],x:r[9]+r[10]+r[11],y:r[9]+r[10]+r[11],f:r[4]+r[5],e:r[9],u:r[11]})[kind]||0
+  income+=a;account=account*(1+Number(s.interest36)/100)+a;deposit+=r[5]
+  const g=cv+income,t=({c:r[17],d:r[13],h:r[13],p:r[15],u:r[16]+r[17]})[kind]??(acc?cv+account:g)
+  let bal=fixed36()?(acc?account:0):({c:r[15],d:r[8],p:r[13]})[kind]
+  if(kind==='y'){r[14]=bal;r[15]=t}
+  const obj={'年初年龄':r[1]-1,'累计入账金额':deposit,'保证生存总利益':g,'预期生存总利益':t,'年金合计':a,'累计给付':income,'年领取比例':pct(a,paid),'年金累积生息':bal}
+  for(let [n,v] of [['现价',cv],['保证',g],['预期',t]]){
+   let delta=prev?v-prev[n]:''
+   obj[n+'增长额']=delta;obj[n+'增长率']=prev?pct(delta,paid):'';obj[n+'年增长率']=prev?pct(delta,prev[n]):'';obj[n+'倍数']=paid?(v/paid).toFixed(2)+'倍':''
+  }
+  for(let n of manual36)obj[n+'·手填']=s.custom36[n]?.split(/[，,\s]+/).find(x=>x.startsWith(r[0]+'='))?.split('=')[1]||''
+  for(let [n,i] of Object.entries(derived36))r[i]=obj[n]??''
+  prev={现价:cv,保证:g,预期:t};data.push([paid,cv,g,t])
+ }
+ if(fixed36()){
+  const exp=flowRates(rows,r=>r[2],r=>r[derived36['预期生存总利益']],()=>0)
+  rows.forEach((r,i)=>{for(let j=0;j<2;j++)r[rateIds[2+j]]=acc?exp[i][j]:r[rateIds[j]]})
+ }
+ rows.forEach((r,i)=>data[i].push(...rateIds.map(id=>parseFloat(r[id])>0?r[id]:'')))
+ $('actualPremium36').textContent=kind==='j'?'折算年交保费 '+rows[0][2].toLocaleString('zh-CN')+' 元':''
+ let detail=kind==='u'?'实缴'+s.actual+'期，假设'+s.settle36+'%':fixed36()?(acc?'累积'+s.interest36+'%':'现金领取'):'cdhp'.includes(kind)?$('mode').selectedOptions[0].text+' ×'+s.ratio+((s.mode&2)?' 年金'+s.ar+'%':'')+((s.mode&1)?' 红利'+s.dr+'%':''):kind==='e'?'保'+s.span+'年':''
+ snapshot36={id:active.id,label:active.name+' · '+active.version+' · '+s.age+'岁'+(s.sex===1?'男':'女')+' · '+rows[0][2].toLocaleString()+'元 '+(s.term===1?'趸交':s.term+'年交')+' '+detail,conditions:[s.age,s.sex,rows[0][2],s.term,data.length,data.at(-1)[0]].join(),data}
+}
+for(const id of extras36)$(id).oninput=()=>{
+ if(id==='plan36'&&!+$('plan36').value)columns=columns.filter(i=>names[i]!=='计划领取·手填')
+ if(id==='ann36'&&+$('ann36').value)columns=[...new Set([...columns,derived36['年金累积生息'],derived36['预期生存总利益']])]
+ render()
+}
+for(const [i,n] of ['经典','晨光','流线','山峦'].entries()){
+ let b=document.createElement('button');b.textContent=n;b.style.background=['#b8d6ee','radial-gradient(at 70% 20%,#fff6d2,#bbd4fb)','repeating-linear-gradient(28deg,#bcdae8 0 6px,#d9edff 7px 8px)','linear-gradient(145deg,#e2f2f6 60%,#9fcbc7 60%)'][i];b.onclick=()=>{$('cover36').value=i;render()};$('art36').append(b)
+}
+function paint36(ctx,w,s,band){
+ ctx.save();ctx.beginPath();ctx.rect(0,0,w,89);ctx.clip()
+ if(+s.cover36===1){let g=ctx.createRadialGradient(.72*w,0,0,.72*w,0,w*.5);g.addColorStop(0,'#fff6d2');g.addColorStop(1,band);ctx.fillStyle=g;ctx.fillRect(0,0,w,89)}
+ if(+s.cover36===2)for(let i=0;i<14;i++){ctx.strokeStyle='#ffffff75';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,i*9);ctx.bezierCurveTo(w*.33,180,w*.63,-90,w,i*9);ctx.stroke()}
+ if(+s.cover36===3)for(let i=0;i<3;i++){ctx.fillStyle=['#ffffff60','#4f819425','#29597b26'][i];ctx.beginPath();ctx.moveTo(0,90);for(let j=0;j<=12;j++)ctx.lineTo(j*w/12,60+Math.cos(j*2+i)*25+i*10);ctx.lineTo(w,90);ctx.fill()}
+ ctx.restore()
+}
+;['累计保费','保证现金价值','保证生存总利益','预期生存总利益',...titles34].forEach((n,i)=>$('metric36').add(new Option(n,i)))
+$('metric36').value=2
+function compare36(){
+ $('open36').textContent=basket36.length?'查看对比 · '+basket36.length+' 份':'对比 · 添加产品'
+ let list=$('list36'),grid=$('grid36');list.replaceChildren();grid.replaceChildren()
+ basket36.forEach((x,i)=>{let p=document.createElement('p'),b=document.createElement('button');b.textContent='移除';b.onclick=()=>{basket36.splice(i,1);compare36()};p.append(String.fromCharCode(65+i)+' · '+x.label+' ',b);list.append(p)})
+ $('diff36').textContent=basket36.length<2?'请加入至少两份方案。':new Set(basket36.map(x=>x.conditions)).size>1?'投保条件、实缴或保障期限不同，请核对后比较。':'年龄、性别、首期保费、交费期、总实缴和演示长度一致。'
+ if(!basket36.length)return
+ let table=document.createElement('table'),k=+$('metric36').value
+ for(let i=-1;i<Math.max(...basket36.map(x=>x.data.length));i++){
+  let tr=table.insertRow()
+  for(let v of [i<0?'年度':i+1,...basket36.map((x,j)=>i<0?String.fromCharCode(65+j):x.data[i]?.[k]??'')]){
+   let cell=document.createElement(i<0?'th':'td');cell.textContent=typeof v==='number'?Math.round(v).toLocaleString():v;tr.append(cell)
+  }
+ }
+ grid.append(table)
+}
+function open36(add){
+ if(add&&snapshot36&&!basket36.some(x=>x.label===snapshot36.label&&x.id===snapshot36.id)){
+  if(basket36.length>=4)alert('已满 4 份，请先移除一份。');else basket36.push(snapshot36)
+ }
+ $('choose36').replaceChildren(...items.map(x=>new Option(x.name+' · '+x.version+' · '+x.channel,x.id)))
+ $('choose36').value=items.find(x=>!basket36.some(y=>y.id===x.id))?.id||active?.id||''
+ compare36();$('compare36').showModal()
+}
+$('open36').onclick=()=>open36(!basket36.length)
+$('join36').onclick=()=>open36(true)
+$('metric36').onchange=compare36
+$('close36').onclick=()=>$('compare36').close()
+$('add36').onclick=()=>{
+ const id=$('choose36').value;if(!id)return
+ const keep=state(),prior=kind;$('compare36').close()
+ for(let i of ['filtergroup','filtertyp','filtercompany','search','horizon','family','payment'])$(i).value=''
+ filter(id)
+ if(basket36.length){
+  if([...$('term').options].some(o=>+o.value===keep.term))$('term').value=keep.term
+  $('sex').value=keep.sex;ages(keep.age);spanOptions(keep.span)
+  if(kind!=='j'&&prior!=='j'&&keep.prem)$('prem').value=keep.prem
+  render()
+ }
+ $('form').scrollIntoView()
+}
+
+refresh().catch(e=>{const el=$(admin?'error':'loading');el.hidden=false;el.textContent=e.message+'，请刷新重试'})
+</script></html>

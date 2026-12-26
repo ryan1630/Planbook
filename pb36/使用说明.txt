@@ -1,0 +1,19 @@
+大家计划书 V3.6  |  从 V3.5 升级
+仅用于已有 /opt/planbook3、/var/lib/planbook3/cloud.sqlite 和 planbook3.service 的服务器。解压包本身不含数据库、密钥、演算表。保留原域名、HTTPS 和 Nginx 配置。
+
+把 Planbook-v3.6.zip 放到 /home/ubuntu，在终端运行
+cd /home/ubuntu
+work=$(mktemp -d)
+python3 -m zipfile -e Planbook-v3.6.zip "$work" && sudo bash "$work/pb36/upgrade.sh"
+
+升级会短暂停服，先确认 /var/backups 有足够空间备份整个数据目录。已设置的恢复密码沿用，首次设置使用全新密码。保存脚本打印的 Backup 目录。启动失败会尝试恢复原程序。启动成功后强制刷新浏览器。
+若需回退程序，先将下一行目录改成这次实际备份目录，数据目录保持原样。
+dir=/var/backups/planbook36.替换为实际后缀
+sudo test -f "$dir/app/server.py" && sudo systemctl stop planbook3 && sudo cp -a "$dir/app/." /opt/planbook3/ && sudo systemctl start planbook3
+
+前台 /planbook/  后台 /planbook/admin/
+工作台选产品并等预览完成。首次点对比会带入当前方案，点添加产品后在工作台核对年龄、交费和保费，点加入对比并查看。选择指标横向查看，过期留空。最多四份，仅当前页面。对比不计手填计划，不支持合并出图。单份方案保持 PNG 导出。若使用微信长按模式，生成图片会临时上传，含名片等个人信息时建议关闭此模式。
+展开选择表格列，点击底部列名可前移。手填示例 5=1000 10=2000。减额计划不参与计算，图中现价与保额仍按未减保演示。非正年化留空，可能存在亏损。增长不等于投资收益。没有非保证情景时两档可以相同。
+Excel 框架是需求和验收文件，不能直接导入作为计算器。五款待适配需取得相应原表再验证。更多字段见框架文件。
+测试范围
+本地 Node 模拟页面控件和画布，连接本地 Python 服务和专用引擎，覆盖 13 款默认方案、三方案对比、筛选、历史、年金累积和万能双档。鸿福优选样例核对第 4 年和第 65 年。未逐一验证所有年龄与交费组合。未在生产服务器部署、真机微信或真实浏览器验收。上线前按框架 D 页抽查，另验证后台登录、手机预览及长按保存转发。
